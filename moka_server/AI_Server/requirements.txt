@@ -1,0 +1,5 @@
+python-dotenv>=1.0.0
+websockets>=12.0
+requests>=2.31.0
+opuslib>=3.0.1
+

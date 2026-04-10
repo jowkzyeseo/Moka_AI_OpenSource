@@ -1,0 +1,87 @@
+# ============================================================
+# 1. 操作系统生成的干扰文件 (OS-specific junk)
+# ============================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# ============================================================
+# 2. IDE 与 编辑器缓存 (IDE / Editor)
+# ============================================================
+.vscode/
+.idea/
+.platformio/
+*.code-workspace
+*.swp
+*.swo
+
+# ============================================================
+# 3. Moka AI 运行生成的临时文件 (Logs & Audio artifacts)
+# ============================================================
+# 忽略调试日志
+*.log
+*.trace
+*.dump
+
+# 忽略运行时生成的临时音频文件 (避免仓库膨胀)
+input.*
+temp_*
+output.*
+
+# ============================================================
+# 4. 固件端配置与产物 (ESP-IDF Firmware)
+# ============================================================
+# 忽略编译生成的所有中间件与二进制固件
+Moka-esp32-main/build/
+**/build/
+*.bin
+*.elf
+*.map
+
+# 忽略自动下载的组件库 (保持仓库轻量)
+Moka-esp32-main/managed_components/
+
+# 忽略本地硬件配置 (sdkconfig)，保留默认模板
+Moka-esp32-main/sdkconfig
+Moka-esp32-main/sdkconfig.old
+Moka-esp32-main/sdkconfig.*.old
+!Moka-esp32-main/sdkconfig.defaults
+!Moka-esp32-main/sdkconfig.defaults.*
+
+# 安全防线：禁止上传包含真实 WiFi 信息的配置文件
+Moka-esp32-main/main/config.h
+!Moka-esp32-main/main/config.example.h
+
+# ============================================================
+# 5. 服务端配置与环境 (Python Server)
+# ============================================================
+# 安全防线：禁止上传包含火山引擎密钥的 .env 文件
+**/.env
+!**/.env.example
+
+# Python 字节码与缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 忽略 Python 虚拟环境 (Virtual Environments)
+.venv/
+venv/
+env/
+.env/
+
+# 打包产物
+dist/
+*.egg-info/
+
+# ============================================================
+# 6. 其他特殊处理 (Special handling)
+# ============================================================
+# 明确保留构建脚本与分区表 (必须)
+!Moka-esp32-main/scripts/
+!Moka-esp32-main/partitions/
+
+# 建议保留依赖锁定文件，确保复现一致性 [cite: 10]
+# !Moka-esp32-main/dependencies.lock
